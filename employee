@@ -1,0 +1,317 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Employee {
+    int id;
+    string name;
+    int age;
+    string department;
+    float basicSalary;
+    float bonus;
+    float totalSalary;
+};
+
+int main() {
+
+    Employee employees[100];
+    int count = 0;
+    int choice;
+
+    do {
+        cout << "\n===== EMPLOYEE MANAGEMENT SYSTEM =====\n";
+        cout << "1. Add New Employee\n";
+        cout << "2. Display All Employees\n";
+        cout << "3. Search Employee by ID\n";
+        cout << "4. Update Employee Information\n";
+        cout << "5. Delete Employee\n";
+        cout << "6. Calculate Employee Salary\n";
+        cout << "7. Search Employees by Department\n";
+        cout << "8. Show Employees with Salary Above a Given Amount\n";
+        cout << "9. Exit\n";
+
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Please enter a number!\n";
+            continue;
+        }
+
+    
+        if (choice == 1) {
+
+            if (count == 100) {
+                cout << "Employee storage is full!\n";
+                continue;
+            }
+
+            int id;
+            bool exists = false;
+
+            cout << "Enter employee ID: ";
+            cin >> id;
+
+            for (int i = 0; i < count; i++) {
+                if (employees[i].id == id) {
+                    exists = true;
+                    break;
+                }
+            }
+
+            if (exists) {
+                cout << "Employee ID already exists!\n";
+            }
+            else {
+                employees[count].id = id;
+
+                cout << "Enter employee name: ";
+                cin >> employees[count].name;
+
+                cout << "Enter employee age: ";
+                cin >> employees[count].age;
+
+                cout << "Enter department: ";
+                cin >> employees[count].department;
+
+                cout << "Enter basic salary: ";
+                cin >> employees[count].basicSalary;
+
+                cout << "Enter bonus: ";
+                cin >> employees[count].bonus;
+
+                employees[count].totalSalary =
+                    employees[count].basicSalary + employees[count].bonus;
+
+                count++;
+
+                cout << "Employee added successfully!\n";
+            }
+        }
+
+
+        else if (choice == 2) {
+
+            if (count == 0) {
+                cout << "No employees available!\n";
+            }
+            else {
+                for (int i = 0; i < count; i++) {
+
+                    cout << "\nEmployee " << i + 1 << endl;
+                    cout << "ID: " << employees[i].id << endl;
+                    cout << "Name: " << employees[i].name << endl;
+                    cout << "Age: " << employees[i].age << endl;
+                    cout << "Department: " << employees[i].department << endl;
+                    cout << "Basic Salary: " << employees[i].basicSalary << endl;
+                    cout << "Bonus: " << employees[i].bonus << endl;
+                    cout << "Total Salary: " << employees[i].totalSalary << endl;
+                }
+            }
+        }
+
+  
+        else if (choice == 3) {
+
+            int id;
+            bool found = false;
+
+            cout << "Enter employee ID to search: ";
+            cin >> id;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].id == id) {
+
+                    cout << "\nEmployee found!\n";
+                    cout << "ID: " << employees[i].id << endl;
+                    cout << "Name: " << employees[i].name << endl;
+                    cout << "Age: " << employees[i].age << endl;
+                    cout << "Department: " << employees[i].department << endl;
+                    cout << "Basic Salary: " << employees[i].basicSalary << endl;
+                    cout << "Bonus: " << employees[i].bonus << endl;
+                    cout << "Total Salary: " << employees[i].totalSalary << endl;
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Employee not found!\n";
+            }
+        }
+
+      
+        else if (choice == 4) {
+
+            int id;
+            bool found = false;
+
+            cout << "Enter employee ID to update: ";
+            cin >> id;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].id == id) {
+
+                    cout << "Enter new name: ";
+                    cin >> employees[i].name;
+
+                    cout << "Enter new age: ";
+                    cin >> employees[i].age;
+
+                    cout << "Enter new department: ";
+                    cin >> employees[i].department;
+
+                    cout << "Enter new basic salary: ";
+                    cin >> employees[i].basicSalary;
+
+                    cout << "Enter new bonus: ";
+                    cin >> employees[i].bonus;
+
+                    employees[i].totalSalary =
+                        employees[i].basicSalary + employees[i].bonus;
+
+                    cout << "Employee updated successfully!\n";
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Employee not found!\n";
+            }
+        }
+
+
+        else if (choice == 5) {
+
+            int id;
+            bool found = false;
+
+            cout << "Enter employee ID to delete: ";
+            cin >> id;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].id == id) {
+
+                    for (int j = i; j < count - 1; j++) {
+                        employees[j] = employees[j + 1];
+                    }
+
+                    count--;
+
+                    cout << "Employee deleted successfully!\n";
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Employee not found!\n";
+            }
+        }
+
+  
+        else if (choice == 6) {
+
+            int id;
+            bool found = false;
+
+            cout << "Enter employee ID: ";
+            cin >> id;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].id == id) {
+
+                    employees[i].totalSalary =
+                        employees[i].basicSalary + employees[i].bonus;
+
+                    cout << "Basic Salary: " << employees[i].basicSalary << endl;
+                    cout << "Bonus: " << employees[i].bonus << endl;
+                    cout << "Total Salary: " << employees[i].totalSalary << endl;
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Employee not found!\n";
+            }
+        }
+
+
+        else if (choice == 7) {
+
+            string department;
+            bool found = false;
+
+            cout << "Enter department: ";
+            cin >> department;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].department == department) {
+
+                    cout << "\nEmployee found!\n";
+                    cout << "ID: " << employees[i].id << endl;
+                    cout << "Name: " << employees[i].name << endl;
+                    cout << "Department: " << employees[i].department << endl;
+                    cout << "Total Salary: " << employees[i].totalSalary << endl;
+
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                cout << "No employees found in this department!\n";
+            }
+        }
+
+    
+        else if (choice == 8) {
+
+            float amount;
+            bool found = false;
+
+            cout << "Enter salary amount: ";
+            cin >> amount;
+
+            for (int i = 0; i < count; i++) {
+
+                if (employees[i].totalSalary > amount) {
+
+                    cout << "\nID: " << employees[i].id << endl;
+                    cout << "Name: " << employees[i].name << endl;
+                    cout << "Department: " << employees[i].department << endl;
+                    cout << "Total Salary: " << employees[i].totalSalary << endl;
+
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                cout << "No employees found above this salary!\n";
+            }
+        }
+
+  
+        else if (choice == 9) {
+            cout << "Thank you for using Employee Management System!\n";
+        }
+
+        else {
+            cout << "Invalid choice! Please try again.\n";
+        }
+
+    } while (choice != 9);
+
+    return 0;
+}
